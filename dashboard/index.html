@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN RADAR</div>
+  <div class="top-meta" id="meta">Loading snapshot…</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>The protocols most likely to be worth a token.</h1>
+    <p class="lede">Every protocol below records <strong>no token</strong> in the snapshot. We rank them by an
+    <strong>implied value</strong> learned from the market itself — the median market-cap-to-TVL of live
+    tokens in the same category — times seven-day growth and time spent running with no token.
+    An implied value is this radar's own claim, never a prediction that a token will be issued.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="panel" id="board-panel">
+    <div class="panel-head">
+      <h2>Board <span class="count" id="row-count"></span></h2>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+        <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+        <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+        <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+        <select id="sort" aria-label="Sort by">
+          <option value="rank">Sort: rank</option>
+          <option value="value">Sort: implied value</option>
+          <option value="tvl">Sort: TVL</option>
+          <option value="growth">Sort: 7d growth</option>
+          <option value="age">Sort: age</option>
+        </select>
+      </div>
+    </div>
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="chains">Chains</th><th data-k="tvl" class="num">TVL</th>
+        <th data-k="growth" class="num">7d</th><th data-k="age" class="num">Age</th>
+        <th data-k="value" class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="board-note"></p>
+  </section>
+
+  <section class="panel" id="detail-panel">
+    <div class="panel-head"><h2>Protocol detail</h2><span class="count" id="detail-slug"></span></div>
+    <div id="detail">Pick a row on the board to see its value breakdown and farm plan.</div>
+  </section>
+
+  <section class="panel" id="live-panel">
+    <div class="panel-head"><h2>Live tokens — the market's own values</h2><span class="count">Top 24 by market cap</span></div>
+    <p class="note">These protocols already trade. They are <strong>not</strong> ranked on the board: their value
+    is the market's, and their market-cap-to-TVL ratios are exactly what teaches this radar its multiples.</p>
+    <table id="live">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr></thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="model-panel">
+    <div class="panel-head"><h2>How the value is built</h2><span class="count">Model radar-2</span></div>
+    <div class="model-grid">
+      <div>
+        <p class="formula">implied = TVL × category&nbsp;multiple × growth&nbsp;× maturity</p>
+        <ul class="model-list">
+          <li><strong>Category multiple</strong> — median mcap/TVL of live-token protocols in the same category, clamped to 0.05–2.00; categories with no live token use the global median.</li>
+          <li><strong>Growth</strong> — 1 + clamp(7d change, −60%, +120%) × 0.5.</li>
+          <li><strong>Maturity</strong> — 0.6 + min(age, 1095 days) / 1095 × 0.4; age unknown counts as 365 days.</li>
+          <li><strong>No names are special-cased.</strong> The same function scores every row; the table beside it is what the snapshot taught.</li>
+        </ul>
+        <p class="note">A protocol records no token — never that it has none. Wrapped, staked and bridged products of
+        tokens that already trade are left off the board, as are exchanges and versioned pools.</p>
+      </div>
+      <div>
+        <h3>Learned multiples</h3>
+        <table id="mults"><thead><tr><th>Category</th><th class="num">Multiple</th><th class="num">Live n</th></tr></thead><tbody id="mult-rows"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
